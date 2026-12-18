@@ -1,0 +1,14 @@
+Detección y alineación facial: 
+SCRFD-500M / 2.5G, o YOLOv8n-Face en ONNX Runtime CPU
+
+Extracción de características: 
+MobileFaceNet / w600k_mbf (InsightFace) o ArcFace R50 cuantizado INT8
+
+Seguimiento temporal (Tracking): 
+ByteTrack (sin ReID visual de BoT-SORT)
+
+Búsqueda vectorial: 
+FAISS en memoria con vectores normalizados (512-d FP32 ≈ 2 MB por cada 1,000 usuarios) es ligerísimo.
+
+Prueba de vida (Anti-spoofing): 
+MiniFASNetV2 solo 1 vez por track_id (al entrar o al cambiar de pose) si existe riesgo de suplantación mediante pantallas o fotografías impresas.

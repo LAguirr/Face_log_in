@@ -1,0 +1,24 @@
+[project]
+name = "face-log-in"
+version = "0.1.0"
+description = "Real-time CPU facial recognition and registration desktop app using ONNX Runtime, FAISS, ByteTrack, and MiniFASNetV2."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "customtkinter>=5.2.2",
+    "faiss-cpu>=1.8.0",
+    "numpy>=1.26.0,<2.3.0",
+    "onnxruntime>=1.18.0",
+    "opencv-python>=4.9.0",
+    "pillow>=10.3.0",
+    "scipy>=1.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:faulthandler"
